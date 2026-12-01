@@ -78,7 +78,7 @@ Home (/)
 ### 1. **index.md** - Home Page
 
 **Localizaçêo:** `/index.md`
-**URL:** `https://linnoff88-dev.github.io/arckhe-/`
+**URL:** `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-/`
 
 **Conteúdo:**
 - Hero section com CTAs
@@ -104,7 +104,7 @@ permalink: /
 ### 2. **doc/index.md** - Documentaçêo
 
 **Localizaçêo:** `/doc/index.md`
-**URL:** `https://linnoff88-dev.github.io/arckhe-/doc/`
+**URL:** `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-/doc/`
 
 **Conteúdo:**
 - Índice de todos os documentos
@@ -128,7 +128,7 @@ permalink: /doc
 ### 3. **Proposta Completa**
 
 **Localizaçêo:** `/doc/superprofessores_modelo_hibrido_2025.md`
-**URL:** `https://linnoff88-dev.github.io/arckhe-/doc/superprofessores_modelo_hibrido_2025.html`
+**URL:** `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-/doc/superprofessores_modelo_hibrido_2025.html`
 
 **Conteúdo (30 páginas):**
 - Contexto da mudança rápida
@@ -143,7 +143,7 @@ permalink: /doc
 ### 4. **Comparaçêo de Trilhas**
 
 **Localizaçêo:** `/doc/comparacao_trilhas.md`
-**URL:** `https://linnoff88-dev.github.io/arckhe-/doc/comparacao_trilhas.html`
+**URL:** `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-/doc/comparacao_trilhas.html`
 
 **Conteúdo:**
 - Tabelas comparativas
@@ -156,7 +156,7 @@ permalink: /doc
 ### 5. **Sumário Executivo**
 
 **Localizaçêo:** `/doc/sumario_executivo_visual.md`
-**URL:** `https://linnoff88-dev.github.io/arckhe-/doc/sumario_executivo_visual.html`
+**URL:** `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-/doc/sumario_executivo_visual.html`
 
 **Conteúdo:**
 - Diagramas e visualizações
@@ -287,7 +287,7 @@ Só mobile
 ```yaml
 title: SuperProfessores
 description: Transformando educadores em arquitetos do futuro da aprendizagem
-url: https://linnoff88-dev.github.io
+url: https://linnoff88-dev.github.io/arckhe-superprof
 baseurl: /SuperProf
 ```
 

@@ -6,7 +6,7 @@
 
 ## 🎯 Objetivo
 
-Publicar o projeto SuperProfessores no GitHub Pages em: `https://linnoff88-dev.github.io/arckhe-superprof`
+Publicar o projeto SuperProfessores no GitHub Pages em: `https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof`
 
 ---
 
@@ -145,7 +145,7 @@ git push -u origin main
 4. Clique em **Save**
 
 **Aguarde 1-2 minutos e seu site estará em:**
-`https://linnoff88-dev.github.io/arckhe-superprof`
+`https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof`
 
 ### 9. (Opcional) Configurar Tema Jekyll
 
@@ -159,7 +159,7 @@ cat > _config.yml << 'EOF'
 title: SuperProfessores
 description: Transformando educadores em arquitetos do futuro da aprendizagem
 baseurl: "/SuperProf"
-url: "https://linnoff88-dev.github.io"
+url: "https://linnoff88-dev.github.io/arckhe-superprof"
 
 # Theme
 theme: jekyll-theme-cayman
@@ -196,7 +196,7 @@ git push
 
 1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/actions
 2. Veja o status do deploy (deve ter um check verde ✅)
-3. Acesse seu site: https://linnoff88-dev.github.io/arckhe-superprof
+3. Acesse seu site: https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof
 
 ---
 

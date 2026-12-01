@@ -119,7 +119,7 @@ git push -u origin main
 
 ### 6️⃣ Verificar o Site (1 min)
 
-1. Acesse: **https://linnoff88-dev.github.io/arckhe-superprof**
+1. Acesse: **https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof**
 2. Se nêo carregar, aguarde mais 1-2 min
 3. Verifique o status do deploy em:
    https://github.com/linnoff88-dev/arckhe-superprof/actions
@@ -249,7 +249,7 @@ git push -u origin main
 # Source: Deploy from branch > main > / (root) > Save
 
 # 6. Aguarde 2-3 min e acesse:
-# https://linnoff88-dev.github.io/arckhe-superprof
+# https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof
 ```
 
 ---
@@ -267,7 +267,7 @@ git push -u origin main
 
 Após seguir esses passos, seu site estará **ONLINE** em:
 
-**https://linnoff88-dev.github.io/arckhe-superprof**
+**https://linnoff88-dev.github.io/arckhe-superprof/arckhe-superprof**
 
 Com:
 - ✅ Design profissional
