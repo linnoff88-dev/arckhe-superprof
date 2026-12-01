@@ -108,7 +108,7 @@ git push -u origin main
 
 ### 5️⃣ Ativar GitHub Pages (1 min)
 
-1. Vá para: https://github.com/linnoff88-dev/SuperProf/settings/pages
+1. Vá para: https://github.com/linnoff88-dev/arckhe-superprof/settings/pages
 2. Em **"Source"**, selecione: **"Deploy from a branch"**
 3. Em **"Branch"**, selecione: **main** e **/ (root)**
 4. Clique **"Save"**
@@ -119,10 +119,10 @@ git push -u origin main
 
 ### 6️⃣ Verificar o Site (1 min)
 
-1. Acesse: **https://linnoff88-dev.github.io/arckhe-SuperProf**
+1. Acesse: **https://linnoff88-dev.github.io/arckhe-superprof**
 2. Se nêo carregar, aguarde mais 1-2 min
 3. Verifique o status do deploy em:
-   https://github.com/linnoff88-dev/SuperProf/actions
+   https://github.com/linnoff88-dev/arckhe-superprof/actions
 
 Deve aparecer um check verde ✅
 
@@ -184,7 +184,7 @@ git push
 
 ### Erro: "Page build failed"
 
-1. Vá para: https://github.com/linnoff88-dev/SuperProf/actions
+1. Vá para: https://github.com/linnoff88-dev/arckhe-superprof/actions
 2. Clique no workflow com ❌
 3. Veja o erro nos logs
 4. Comum: YAML inválido no front matter
@@ -209,8 +209,8 @@ git push
 ### Monitore
 
 - [ ] Ative Google Analytics
-- [ ] Veja tráfego em: https://github.com/linnoff88-dev/SuperProf/graphs/traffic
-- [ ] Responda issues: https://github.com/linnoff88-dev/SuperProf/issues
+- [ ] Veja tráfego em: https://github.com/linnoff88-dev/arckhe-superprof/graphs/traffic
+- [ ] Responda issues: https://github.com/linnoff88-dev/arckhe-superprof/issues
 
 ### Melhore
 
@@ -245,11 +245,11 @@ git branch -M main
 git push -u origin main
 
 # 5. Ative GitHub Pages em:
-# https://github.com/linnoff88-dev/SuperProf/settings/pages
+# https://github.com/linnoff88-dev/arckhe-superprof/settings/pages
 # Source: Deploy from branch > main > / (root) > Save
 
 # 6. Aguarde 2-3 min e acesse:
-# https://linnoff88-dev.github.io/arckhe-SuperProf
+# https://linnoff88-dev.github.io/arckhe-superprof
 ```
 
 ---
@@ -267,7 +267,7 @@ git push -u origin main
 
 Após seguir esses passos, seu site estará **ONLINE** em:
 
-**https://linnoff88-dev.github.io/arckhe-SuperProf**
+**https://linnoff88-dev.github.io/arckhe-superprof**
 
 Com:
 - ✅ Design profissional

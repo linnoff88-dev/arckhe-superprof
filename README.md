@@ -1,8 +1,8 @@
 ï»¿# ê°Å¸Å½â SuperProfessores
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 ### Transformando educadores em arquitetos do futuro da aprendizagem
@@ -249,6 +249,6 @@ Este êÂ© um **documento vivo**. AtualizaêÂ§êÂµes:
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

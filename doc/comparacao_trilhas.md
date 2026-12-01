@@ -275,7 +275,7 @@ Ambas sêo valiosas, mas para áreas diferentes.
 
 Entre em contato: **linnoff88-dev@gmail.com**
 
-Ou abra uma [issue no GitHub](https://github.com/linnoff88-dev/SuperProf/issues) com suas dúvidas!
+Ou abra uma [issue no GitHub](https://github.com/linnoff88-dev/arckhe-superprof/issues) com suas dúvidas!
 
 ---
 

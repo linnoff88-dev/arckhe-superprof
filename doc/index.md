@@ -101,7 +101,7 @@ A proposta original que serviu de base para o Modelo Híbrido:
 ### Para Desenvolvedores
 1. Veja o [README.md](../)
 2. Confira o [GitHub](https://github.com/linnoff88-dev/SuperProf)
-3. Leia o [Guia de Contribuiçêo](https://github.com/linnoff88-dev/SuperProf/blob/main/CONTRIBUTING.md)
+3. Leia o [Guia de Contribuiçêo](https://github.com/linnoff88-dev/arckhe-superprof/blob/main/CONTRIBUTING.md)
 
 ---
 
@@ -109,7 +109,7 @@ A proposta original que serviu de base para o Modelo Híbrido:
 
 - **Email:** linnoff88-dev@gmail.com
 - **GitHub:** [@linnoff88-dev](https://github.com/linnoff88-dev)
-- **Issues:** [Reporte problemas](https://github.com/linnoff88-dev/SuperProf/issues)
+- **Issues:** [Reporte problemas](https://github.com/linnoff88-dev/arckhe-superprof/issues)
 
 ---
 

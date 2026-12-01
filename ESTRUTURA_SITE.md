@@ -7,7 +7,7 @@
 ## 📁 Estrutura de Arquivos
 
 ```
-SuperProf/
+arckhe-superprof/
 ├── 📄 index.md                    # Página inicial (Home)
 ├── 📄 _config.yml                 # Configurações do Jekyll
 ├── 📄 .gitignore                  # Arquivos ignorados pelo Git
@@ -330,7 +330,7 @@ bundle install
 # Rodar servidor local
 bundle exec jekyll serve
 
-# Acesse: http://localhost:4000/SuperProf/
+# Acesse: http://localhost:4000/arckhe-superprof/
 ```
 
 ### Opçêo 2: Com Docker (mais fácil)
@@ -342,7 +342,7 @@ docker pull jekyll/jekyll
 # Rodar servidor
 docker run --rm -v $(pwd):/srv/jekyll -p 4000:4000 jekyll/jekyll jekyll serve
 
-# Acesse: http://localhost:4000/SuperProf/
+# Acesse: http://localhost:4000/arckhe-superprof/
 ```
 
 ### Opçêo 3: GitHub Codespaces (na nuvem)
@@ -371,7 +371,7 @@ Quando você faz `git push`:
 
 ### Verificar Status do Deploy
 
-1. Vá para: `https://github.com/linnoff88-dev/SuperProf/actions`
+1. Vá para: `https://github.com/linnoff88-dev/arckhe-superprof/actions`
 2. Veja o último workflow run
 3. Se verde ✅ = sucesso
 4. Se vermelho ❌ = erro (veja logs)
@@ -427,7 +427,7 @@ google_analytics: G-XXXXXXXXXX
 
 ### GitHub Insights (Grátis)
 
-Veja em: `https://github.com/linnoff88-dev/SuperProf/graphs/traffic`
+Veja em: `https://github.com/linnoff88-dev/arckhe-superprof/graphs/traffic`
 
 - Visitantes únicos
 - Views
@@ -508,7 +508,7 @@ Antes de lançar oficialmente:
 ## 📞 Suporte
 
 - **Documentaçêo:** Este arquivo + `CUSTOMIZACAO_VISUAL.md`
-- **Issues:** https://github.com/linnoff88-dev/SuperProf/issues
+- **Issues:** https://github.com/linnoff88-dev/arckhe-superprof/issues
 - **Email:** linnoff88-dev@gmail.com
 
 ---

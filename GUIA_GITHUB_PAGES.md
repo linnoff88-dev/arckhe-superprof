@@ -6,7 +6,7 @@
 
 ## 🎯 Objetivo
 
-Publicar o projeto SuperProfessores no GitHub Pages em: `https://linnoff88-dev.github.io/arckhe-SuperProf`
+Publicar o projeto SuperProfessores no GitHub Pages em: `https://linnoff88-dev.github.io/arckhe-superprof`
 
 ---
 
@@ -139,13 +139,13 @@ git push -u origin main
 
 **Via Interface Web:**
 
-1. Acesse: https://github.com/linnoff88-dev/SuperProf/settings/pages
+1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/settings/pages
 2. Em "Source", selecione: **Deploy from a branch**
 3. Em "Branch", selecione: **main** e **/ (root)**
 4. Clique em **Save**
 
 **Aguarde 1-2 minutos e seu site estará em:**
-`https://linnoff88-dev.github.io/arckhe-SuperProf`
+`https://linnoff88-dev.github.io/arckhe-superprof`
 
 ### 9. (Opcional) Configurar Tema Jekyll
 
@@ -194,16 +194,16 @@ git push
 
 ### 10. Verificar Deploy
 
-1. Acesse: https://github.com/linnoff88-dev/SuperProf/actions
+1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/actions
 2. Veja o status do deploy (deve ter um check verde ✅)
-3. Acesse seu site: https://linnoff88-dev.github.io/arckhe-SuperProf
+3. Acesse seu site: https://linnoff88-dev.github.io/arckhe-superprof
 
 ---
 
 ## 📁 Estrutura de Arquivos Recomendada
 
 ```
-SuperProf/
+arckhe-superprof/
 ├── README.md                          # Página inicial
 ├── _config.yml                        # Configuraçêo Jekyll
 ├── .gitignore                         # Arquivos ignorados
@@ -327,7 +327,7 @@ git checkout main
 **Soluçêo:**
 1. Verifique se o arquivo existe no repositório
 2. Verifique se o `baseurl` no `_config.yml` está correto
-3. Links devem ser: `/SuperProf/doc/arquivo.md` ou relativos
+3. Links devem ser: `/arckhe-superprof/doc/arquivo.md` ou relativos
 
 ### Problema: Formataçêo quebrada
 
@@ -349,16 +349,16 @@ git checkout main
 
 ### Ver Tráfego do Site
 
-1. Acesse: https://github.com/linnoff88-dev/SuperProf/graphs/traffic
+1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/graphs/traffic
 2. Veja visitantes únicos, views, clones
 
 ### Ver Quem Deu Star
 
-1. Acesse: https://github.com/linnoff88-dev/SuperProf/stargazers
+1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/stargazers
 
 ### Ver Forks
 
-1. Acesse: https://github.com/linnoff88-dev/SuperProf/network/members
+1. Acesse: https://github.com/linnoff88-dev/arckhe-superprof/network/members
 
 ---
 
@@ -388,7 +388,7 @@ git checkout main
 Se tiver problemas:
 
 1. Consulte a [documentaçêo do GitHub Pages](https://docs.github.com/pages)
-2. Abra uma [issue no GitHub](https://github.com/linnoff88-dev/SuperProf/issues)
+2. Abra uma [issue no GitHub](https://github.com/linnoff88-dev/arckhe-superprof/issues)
 3. Envie email: linnoff88-dev@gmail.com
 
 ---
