@@ -6,11 +6,11 @@
 
 
 
-[![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)](https://github.com/linnoff88-dev/SuperProf)
+[![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)](https://github.com/linnoff88-dev/arckhe-superprof)
 
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-3.0-blue)](https://github.com/linnoff88-dev/SuperProf)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-3.0-blue)](https://github.com/linnoff88-dev/arckhe-superprof)
 
-[![Atualização](https://img.shields.io/badge/Atualiza%C3%A7%C3%A3o-Novembro%202025-green)](https://github.com/linnoff88-dev/SuperProf)
+[![Atualização](https://img.shields.io/badge/Atualiza%C3%A7%C3%A3o-Novembro%202025-green)](https://github.com/linnoff88-dev/arckhe-superprof)
 
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-lightgrey)](LICENSE)
 
@@ -376,7 +376,7 @@ Este é um projeto em desenvolvimento aberto a contribuições de educadores, de
 
 **GitHub**: [@linnoff88-dev](https://github.com/linnoff88-dev)
 
-**Projeto**: [SuperProf](https://github.com/linnoff88-dev/SuperProf)
+**Projeto**: [SuperProf](https://github.com/linnoff88-dev/arckhe-superprof)
 
 
 
@@ -464,7 +464,7 @@ Este é um **documento vivo**. Atualizações:
 
 
 
-**[📖 Leia a Proposta Completa](doc/superprofessores_modelo_hibrido_2025.md)** | **[⭐ Deixe uma Estrela](https://github.com/linnoff88-dev/SuperProf)** | **[🤝 Contribua](CONTRIBUTING.md)**
+**[📖 Leia a Proposta Completa](doc/superprofessores_modelo_hibrido_2025.md)** | **[⭐ Deixe uma Estrela](https://github.com/linnoff88-dev/arckhe-superprof)** | **[🤝 Contribua](https://linnoff88-dev.github.io/arckhe-superprof/)**
 
 
 

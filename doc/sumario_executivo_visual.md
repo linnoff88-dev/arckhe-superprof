@@ -427,8 +427,8 @@ Q4 2026 (Out-Dez)
 
 **💻 Contribua com o Projeto!**
 
-- [⭐ GitHub](https://github.com/linnoff88-dev/SuperProf)
-- [🤝 Como Contribuir](../CONTRIBUTING.md)
+- [⭐ GitHub](https://github.com/linnoff88-dev/arckhe-superprof)
+- [🤝 Como Contribuir](https://linnoff88-dev.github.io/arckhe-superprof/)
 - [📚 Documentaçêo Técnica](#)
 
 ---
@@ -447,7 +447,7 @@ Q4 2026 (Out-Dez)
 
 **Email**: linnoff88-dev@gmail.com
 **GitHub**: [@linnoff88-dev](https://github.com/linnoff88-dev)
-**Projeto**: [SuperProf](https://github.com/linnoff88-dev/SuperProf)
+**Projeto**: [SuperProf](https://github.com/linnoff88-dev/arckhe-superprof)
 
 ---
 
@@ -459,7 +459,7 @@ Q4 2026 (Out-Dez)
 
 > *"A única constante na IA é a mudança. Por isso, ensinamos a dançar com a mudança, nêo a lutar contra ela."*
 
-**[📖 Leia Mais](superprofessores_modelo_hibrido_2025.md)** | **[⭐ GitHub](https://github.com/linnoff88-dev/SuperProf)** | **[🤝 Contribua](../CONTRIBUTING.md)**
+**[📖 Leia Mais](superprofessores_modelo_hibrido_2025.md)** | **[⭐ GitHub](https://github.com/linnoff88-dev/arckhe-superprof)** | **[🤝 Contribua](https://linnoff88-dev.github.io/arckhe-superprof/)**
 
 ---
 

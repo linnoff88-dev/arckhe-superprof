@@ -339,8 +339,8 @@ git checkout main
 ### Problema: Imagens nêo aparecem
 
 **Soluçêo:**
-1. Caminhos devem ser relativos: `![](../imagem.png)`
-2. Ou absolutos: `![](https://github.com/.../imagem.png)`
+1. Caminhos devem ser relativos: `![](https://linnoff88-dev.github.io/arckhe-superprof/)`
+2. Ou absolutos: `![](https://github.com/.https://linnoff88-dev.github.io/arckhe-superprof/)`
 3. Ou com baseurl: `![]({{ site.baseurl }}/imagem.png)`
 
 ---

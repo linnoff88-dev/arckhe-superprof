@@ -188,8 +188,8 @@ permalink: /doc
 # Texto Verde (Trilha B)
 {: .text-green-300 }
 
-[Botêo Roxo](link.html){: .btn .btn-purple }
-[Botêo Verde](link.html){: .btn .btn-green }
+[Botêo Roxo](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-purple }
+[Botêo Verde](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-green }
 ```
 
 ---
@@ -199,11 +199,11 @@ permalink: /doc
 ### Botões
 
 ```markdown
-[Texto](link.html){: .btn }                    # Padrêo
-[Texto](link.html){: .btn .btn-primary }       # Primário (azul)
-[Texto](link.html){: .btn .btn-purple }        # Roxo
-[Texto](link.html){: .btn .btn-green }         # Verde
-[Texto](link.html){: .btn .btn-outline }       # Outline
+[Texto](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn }                    # Padrêo
+[Texto](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-primary }       # Primário (azul)
+[Texto](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-purple }        # Roxo
+[Texto](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-green }         # Verde
+[Texto](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-outline }       # Outline
 ```
 
 ### Labels
@@ -443,7 +443,7 @@ Veja em: `https://github.com/linnoff88-dev/arckhe-superprof/graphs/traffic`
 **Causa:** Link quebrado ou baseurl incorreto
 
 **Soluçêo:**
-- Verifique links relativos: `[Texto](../pasta/arquivo.html)`
+- Verifique links relativos: `[Texto](https://linnoff88-dev.github.io/arckhe-superprof/)`
 - Ou use absolutos: `[Texto]({{ site.baseurl }}/pasta/arquivo.html)`
 
 ### Problema: CSS nêo carrega

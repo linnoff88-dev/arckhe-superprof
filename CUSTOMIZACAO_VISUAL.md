@@ -209,23 +209,23 @@ Texto bold (700)
 ### Estilos de Botões
 
 ```markdown
-[Texto do Botêo](link.html){: .btn }
+[Texto do Botêo](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn }
 
-[Botêo Primário](link.html){: .btn .btn-primary }
+[Botêo Primário](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-primary }
 
-[Botêo Roxo](link.html){: .btn .btn-purple }
+[Botêo Roxo](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-purple }
 
-[Botêo Verde](link.html){: .btn .btn-green }
+[Botêo Verde](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-green }
 
-[Botêo Outline](link.html){: .btn .btn-outline }
+[Botêo Outline](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .btn-outline }
 ```
 
 ### Botões com Tamanhos
 
 ```markdown
-[Botêo Grande](link.html){: .btn .fs-5 }
+[Botêo Grande](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .fs-5 }
 
-[Botêo Pequeno](link.html){: .btn .fs-3 }
+[Botêo Pequeno](https://linnoff88-dev.github.io/arckhe-superprof/){: .btn .fs-3 }
 ```
 
 ---
@@ -304,12 +304,12 @@ Use Canva para criar uma imagem hero (1200x630px):
 4. Background: Gradiente azul → roxo
 5. Ícones: 🧠🤖📚
 
-Salve em: `assets/images/hero.png`
+Salve em: `https://linnoff88-dev.github.io/arckhe-superprof/`
 
 Adicione no topo do index.md:
 
 ```markdown
-![SuperProfessores](assets/images/hero.png)
+![SuperProfessores](https://linnoff88-dev.github.io/arckhe-superprof/)
 ```
 
 ---

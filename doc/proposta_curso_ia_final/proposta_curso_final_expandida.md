@@ -6,7 +6,7 @@ Atendendo à sua sugestêo de aprofundar o conteúdo, a proposta original foi ex
 
 O programa "A Jornada do Superprofessor" foi desenhado para acompanhar o educador desde seus primeiros passos no universo da IA até a sua consolidaçêo como um líder de inovaçêo em sua instituiçêo.
 
-![Diagrama da Jornada de 3 Níveis](/home/ubuntu/curso_ia/diagrama_3_niveis.png)
+![Diagrama da Jornada de 3 Níveis](/)
 
 | Nível | Título | Foco Principal | Carga Horária | Público-Alvo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -20,7 +20,7 @@ O programa "A Jornada do Superprofessor" foi desenhado para acompanhar o educado
 
 ## Nível 1: Fundamentos - O Despertar do Superprofessor
 
-![Capa do Nível 1](/home/ubuntu/curso_ia/imagem_capa.png)
+![Capa do Nível 1](/)
 
 **Objetivo:** Este nível é a porta de entrada para o universo da IA na educaçêo. O objetivo é capacitar o educador a utilizar as principais ferramentas de IA generativa para otimizar seu trabalho, inovar em suas práticas pedagógicas e implementar um primeiro projeto de impacto, perdendo o medo da tecnologia e descobrindo seu potencial.
 
@@ -38,7 +38,7 @@ O programa "A Jornada do Superprofessor" foi desenhado para acompanhar o educado
 
 ## Nível 2: Avançado - Construindo a Superescola
 
-![Imagem do Nível 2 Avançado](/home/ubuntu/curso_ia/nivel2_avancado.png)
+![Imagem do Nível 2 Avançado](/)
 
 **Objetivo:** Aprofundar o conhecimento técnico e pedagógico. Neste nível, o educador transcende o uso de ferramentas prontas e começa a criar sistemas de aprendizagem personalizados, analisar dados educacionais para tomar decisões e desenvolver agentes de IA simples para automatizar processos, construindo as bases de uma "Superescola".
 
@@ -55,7 +55,7 @@ O programa "A Jornada do Superprofessor" foi desenhado para acompanhar o educado
 
 ## Nível 3: Expert - Liderando o Futuro da Educaçêo
 
-![Imagem do Nível 3 Expert](/home/ubuntu/curso_ia/nivel3_expert.png)
+![Imagem do Nível 3 Expert](/)
 
 **Objetivo:** Formar líderes visionários. Este nível é voltado para gestores e educadores que desejam liderar a transformaçêo digital em larga escala. O foco está em desenhar e implementar a estratégia de IA da instituiçêo, conduzir pesquisa e inovaçêo, e fomentar uma cultura de uso ético e eficaz da tecnologia em toda a rede de ensino.
 
