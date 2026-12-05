@@ -1,300 +1,114 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 2B.4: Projeto Técnico - Educador de IA | SuperProfessores</title>
-    <meta name="description" content="Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicaçêo funcional de IA para educaçêo. Demonstre domínio de LLMs, RAG, agentes e d">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#3B82F6',
-                        'trilha-a': '#9b59b6',
-                        'trilha-b': '#10B981',
-                        'module-color': '#10B981',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-    </script>
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script><link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 2B.4: Projeto Técnico - Educador de IA | SuperProfessores</title><meta name="description" content="Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicação funcional de IA para educação. Demonstre domínio de LLMs, RAG, agentes e d"><!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script><!-- Tailwind Config --><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: '#3B82F6',
+'trilha-a': '#9b59b6',
+'trilha-b': '#10B981',
+'module-color': '#10B981',
+},
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+},
+}
+}
+}
+</script><!-- Google Fonts --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+* {
+transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+.preload * {
+transition: none !important;
+}
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-        }
-        .preload * {
-            transition: none !important;
-        }
-    
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-primary to-trilha-a bg-clip-text text-transparent">
-                        🎓 SuperProfessores
-                    </a>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Início</a>
-                    <a href="../niveis/nivel-2b.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Nível 2B</a>
-                    <a href="https://github.com/linnoff88-dev/arckhe-superprof" target="_blank" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">GitHub</a>
-                    <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600">
-                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                        </svg>
-                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Breadcrumb -->
-    <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <nav class="flex text-sm" aria-label="Breadcrumb">
-                <a href="../index.html" class="text-primary hover:text-blue-700">Início</a>
-                <span class="mx-2 text-neutral-400">/</span>
-                <a href="../niveis/nivel-2b.html" class="text-primary hover:text-blue-700">Trilha B</a><span class="mx-2 text-neutral-400">/</span><a href="../niveis/nivel-2b.html" class="text-primary hover:text-blue-700">Nível 2B</a><span class="mx-2 text-neutral-400">/</span><span class="text-neutral-600 dark:text-neutral-400">Módulo</span>
-            </nav>
-        </div>
-    </div>
-
-    <!-- Hero -->
-    <section class="bg-gradient-to-r from-module-color to-purple-700 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-            <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-4">Técnico</span>
-            <h1 class="text-4xl lg:text-5xl font-bold mb-4">Módulo 2B.4: Projeto Técnico - Educador de IA</h1>
-            <p class="text-xl text-purple-100 max-w-3xl">
-                Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicaçêo funcional de IA para educaçêo. Demonstre domínio de LLMs, RAG, agentes e deploy em produçêo, gerando portfólio técnico e certificaçêo.
-            </p>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        <!-- Visêo Geral -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-6">📖 Visêo Geral</h2>
-            <div class="prose prose-lg dark:prose-invert max-w-none">
-                <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-                    Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicaçêo funcional de IA para educaçêo. Demonstre domínio de LLMs, RAG, agentes e deploy em produçêo, gerando portfólio técnico e certificaçêo.
-                </p>
-                <p class='text-lg text-neutral-700 dark:text-neutral-300'><strong>Ao final deste módulo, você será capaz de:</strong></p>
-                <ul class='list-disc pl-6 space-y-2 text-neutral-700 dark:text-neutral-300'><li>Sintetizar conhecimentos de módulos 1, 2B.1, 2B.2 e 2B.3</li><li>Implementar aplicaçêo completa (backend + frontend + deploy)</li><li>Documentar código e arquitetura tecnicamente</li><li>Testar com usuários reais e medir impacto</li><li>Obter certificaçêo "Educador de IA Nível Técnico"</li></ul>
-            </div>
-        </section>
-
-        <!-- Conteúdo Detalhado -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-8">📚 Conteúdo Detalhado</h2>
-            
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">🎯</span>
-                    <span>Opções de Projeto</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-4">### Opçêo A: Sistema RAG Avançado
-<strong>Descriçêo:</strong> Base de conhecimento institucional com busca semântica, chat e analytics
-<strong>Requisitos Técnicos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>✅ RAG com ≥100 documentos (PDFs, slides, vídeos transcritos)</li>
-<li>✅ Hybrid search (semantic + keyword)</li>
-<li>✅ Reranking de resultados</li>
-<li>✅ Citaçêo de fontes com página/timestamp</li>
-<li>✅ Interface chat (Streamlit/Gradio)</li>
-<li>✅ Analytics: queries mais comuns, satisfaçêo</li>
-</ul>
-<strong>Stack Sugerido:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Vector DB: ChromaDB ou Pinecone</li>
-<li>Embeddings: OpenAI ada-002 ou HuggingFace</li>
-<li>LLM: GPT-4 ou Claude 3</li>
-<li>Frontend: Streamlit</li>
-<li>Deploy: Streamlit Cloud ou Railway</li>
-</ul>
-<strong>Avaliaçêo:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Qualidade do retrieval (Precision@5 >80%)</li>
-<li>Velocidade (resposta <3s)</li>
-<li>UX (survey de usuários >4/5)</li>
-</ul>
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"><!-- Navigation --><nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex items-center"><a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-primary to-trilha-a bg-clip-text text-transparent">
+🎓 SuperProfessores
+</a></div><div class="hidden md:flex items-center space-x-8"><a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Início</a><a href="../niveis/nivel-2b.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Nível 2B</a><a href="https://github.com/linnoff88-dev/arckhe-superprof" target="_blank" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">GitHub</a><button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav><!-- Breadcrumb --><div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><nav class="flex text-sm" aria-label="Breadcrumb"><a href="../index.html" class="text-primary hover:text-blue-700">Início</a><span class="mx-2 text-neutral-400">/</span><a href="../niveis/nivel-2b.html" class="text-primary hover:text-blue-700">Trilha B</a><span class="mx-2 text-neutral-400">/</span><a href="../niveis/nivel-2b.html" class="text-primary hover:text-blue-700">Nível 2B</a><span class="mx-2 text-neutral-400">/</span><span class="text-neutral-600 dark:text-neutral-400">Módulo</span></nav></div></div><!-- Hero --><section class="bg-gradient-to-r from-module-color to-purple-700 py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"><span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-4">Técnico</span><h1 class="text-4xl lg:text-5xl font-bold mb-4">Módulo 2B.4: Projeto Técnico - Educador de IA</h1><p class="text-xl text-purple-100 max-w-3xl">
+Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicação funcional de IA para educação. Demonstre domínio de LLMs, RAG, agentes e deploy em produção, gerando portfólio técnico e certificação.
+</p></div></section><!-- Main Content --><main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><!-- Visão Geral --><section class="mb-12"><h2 class="text-3xl font-bold mb-6">📖 Visão Geral</h2><div class="prose prose-lg dark:prose-invert max-w-none"><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
+Projeto final integrador da Trilha B (Técnico) onde você cria uma aplicação funcional de IA para educação. Demonstre domínio de LLMs, RAG, agentes e deploy em produção, gerando portfólio técnico e certificação.
+</p><p class='text-lg text-neutral-700 dark:text-neutral-300'><strong>Ao final deste módulo, você será capaz de:</strong></p><ul class='list-disc pl-6 space-y-2 text-neutral-700 dark:text-neutral-300'><li>Sintetizar conhecimentos de módulos 1, 2B.1, 2B.2 e 2B.3</li><li>Implementar aplicação completa (backend + frontend + deploy)</li><li>Documentar código e arquitetura tecnicamente</li><li>Testar com usuários reais e medir impacto</li><li>Obter certificação "Educador de IA Nível Técnico"</li></ul></div></section><!-- Conteúdo Detalhado --><section class="mb-12"><h2 class="text-3xl font-bold mb-8">📚 Conteúdo Detalhado</h2><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">🎯</span><span>Opções de Projeto</span></h3><div class="prose dark:prose-invert max-w-none"><p class="mb-4">### Opção A: Sistema RAG Avançado
+<strong>Descrição:</strong> Base de conhecimento institucional com busca semântica, chat e analytics
+<strong>Requisitos Técnicos:</strong><ul class="space-y-2 list-disc pl-6"><li>✅ RAG com ≥100 documentos (PDFs, slides, vídeos transcritos)</li><li>✅ Hybrid search (semantic + keyword)</li><li>✅ Reranking de resultados</li><li>✅ Citação de fontes com página/timestamp</li><li>✅ Interface chat (Streamlit/Gradio)</li><li>✅ Analytics: queries mais comuns, satisfação</li></ul><strong>Stack Sugerido:</strong><ul class="space-y-2 list-disc pl-6"><li>Vector DB: ChromaDB ou Pinecone</li><li>Embeddings: OpenAI ada-002 ou HuggingFace</li><li>LLM: GPT-4 ou Claude 3</li><li>Frontend: Streamlit</li><li>Deploy: Streamlit Cloud ou Railway</li></ul><strong>Avaliação:</strong><ul class="space-y-2 list-disc pl-6"><li>Qualidade do retrieval (Precision@5 >80%)</li><li>Velocidade (resposta <3s)</li><li>UX (survey de usuários >4/5)</li></ul>
 ---
-### Opçêo B: Agente Educacional Autônomo
-<strong>Descriçêo:</strong> Tutor/assistente que executa tarefas complexas com mínima supervisêo
-<strong>Requisitos Técnicos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>✅ Agente ReAct ou Plan-and-Execute</li>
-<li>✅ ≥5 ferramentas customizadas</li>
-<li>✅ Memória persistente (entre sessões)</li>
-<li>✅ Logging de raciocínio (observabilidade)</li>
-<li>✅ Tratamento de erros (loops, timeouts)</li>
-<li>✅ Avaliaçêo de performance (A/B test)</li>
-</ul>
-<strong>Exemplos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Tutor socrático de matemática</li>
-<li>Gerador de planos de aula completos</li>
-<li>Assistente de pesquisa acadêmica</li>
-<li>Corretor automatizado de redações</li>
-</ul>
-<strong>Stack Sugerido:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Framework: LangChain ou CrewAI</li>
-<li>LLM: GPT-4 (raciocínio) ou Claude 3</li>
-<li>Tools: APIs externas + funções Python</li>
-<li>Frontend: Gradio ou custom React</li>
-<li>Deploy: Railway ou AWS Lambda</li>
-</ul>
-<strong>Avaliaçêo:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Taxa de sucesso em tarefas (>85%)</li>
-<li>Eficiência (passos até completar)</li>
-<li>Custo por tarefa (<$0.50)</li>
-</ul>
+### Opção B: Agente Educacional Autônomo
+<strong>Descrição:</strong> Tutor/assistente que executa tarefas complexas com mínima supervisão
+<strong>Requisitos Técnicos:</strong><ul class="space-y-2 list-disc pl-6"><li>✅ Agente ReAct ou Plan-and-Execute</li><li>✅ ≥5 ferramentas customizadas</li><li>✅ Memória persistente (entre sessões)</li><li>✅ Logging de raciocínio (observabilidade)</li><li>✅ Tratamento de erros (loops, timeouts)</li><li>✅ Avaliação de performance (A/B test)</li></ul><strong>Exemplos:</strong><ul class="space-y-2 list-disc pl-6"><li>Tutor socrático de matemática</li><li>Gerador de planos de aula completos</li><li>Assistente de pesquisa acadêmica</li><li>Corretor automatizado de redações</li></ul><strong>Stack Sugerido:</strong><ul class="space-y-2 list-disc pl-6"><li>Framework: LangChain ou CrewAI</li><li>LLM: GPT-4 (raciocínio) ou Claude 3</li><li>Tools: APIs externas + funções Python</li><li>Frontend: Gradio ou custom React</li><li>Deploy: Railway ou AWS Lambda</li></ul><strong>Avaliação:</strong><ul class="space-y-2 list-disc pl-6"><li>Taxa de sucesso em tarefas (>85%)</li><li>Eficiência (passos até completar)</li><li>Custo por tarefa (<$0.50)</li></ul>
 ---
-### Opçêo C: Fine-Tuning para Caso de Uso Específico
-<strong>Descriçêo:</strong> Modelo especializado em tarefa educacional nichada
-<strong>Requisitos Técnicos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>✅ Dataset de treino (≥100 exemplos de qualidade)</li>
-<li>✅ Fine-tuning de modelo open-source (LLaMA, Mistral) ou GPT-3.5</li>
-<li>✅ Avaliaçêo quantitativa (benchmark)</li>
-<li>✅ Comparaçêo com modelo base</li>
-<li>✅ Deployment do modelo (API)</li>
-<li>✅ Documentaçêo de reprodutibilidade</li>
-</ul>
-<strong>Exemplos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Corretor de redações no estilo institucional</li>
-<li>Gerador de questões ENEM-like</li>
-<li>Tradutor de jargêo científico para linguagem acessível</li>
-<li>Classificador de dúvidas (urgente/nêo-urgente, tópico)</li>
-</ul>
-<strong>Stack Sugerido:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Modelo: LLaMA 3 8B (via HuggingFace)</li>
-<li>Fine-tuning: LoRA ou QLoRA (eficiente)</li>
-<li>Treinamento: Google Colab (GPU grátis) ou Runpod</li>
-<li>Deploy: Hugging Face Spaces ou Modal</li>
-<li>Monitoramento: Weights & Biases</li>
-</ul>
-<strong>Avaliaçêo:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Performance vs baseline (F1 score, BLEU, ROUGE)</li>
-<li>Análise de erros (qualitativa)</li>
-<li>Tempo de inferência (<2s)</li>
-</ul>
+### Opção C: Fine-Tuning para Caso de Uso Específico
+<strong>Descrição:</strong> Modelo especializado em tarefa educacional nichada
+<strong>Requisitos Técnicos:</strong><ul class="space-y-2 list-disc pl-6"><li>✅ Dataset de treino (≥100 exemplos de qualidade)</li><li>✅ Fine-tuning de modelo open-source (LLaMA, Mistral) ou GPT-3.5</li><li>✅ Avaliação quantitativa (benchmark)</li><li>✅ Comparação com modelo base</li><li>✅ Deployment do modelo (API)</li><li>✅ Documentação de reprodutibilidade</li></ul><strong>Exemplos:</strong><ul class="space-y-2 list-disc pl-6"><li>Corretor de redações no estilo institucional</li><li>Gerador de questões ENEM-like</li><li>Tradutor de jargão científico para linguagem acessível</li><li>Classificador de dúvidas (urgente/não-urgente, tópico)</li></ul><strong>Stack Sugerido:</strong><ul class="space-y-2 list-disc pl-6"><li>Modelo: LLaMA 3 8B (via HuggingFace)</li><li>Fine-tuning: LoRA ou QLoRA (eficiente)</li><li>Treinamento: Google Colab (GPU grátis) ou Runpod</li><li>Deploy: Hugging Face Spaces ou Modal</li><li>Monitoramento: Weights & Biases</li></ul><strong>Avaliação:</strong><ul class="space-y-2 list-disc pl-6"><li>Performance vs baseline (F1 score, BLEU, ROUGE)</li><li>Análise de erros (qualitativa)</li><li>Tempo de inferência (<2s)</li></ul>
 ---
-### Opçêo D: Multi-Agent System (Avançado)
-<strong>Descriçêo:</strong> Sistema com ≥3 agentes especializados trabalhando juntos
-<strong>Requisitos Técnicos:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>✅ 3-5 agentes com papéis distintos</li>
-<li>✅ Orquestraçêo e comunicaçêo entre agentes</li>
-<li>✅ Estado compartilhado (shared memory)</li>
-<li>✅ Handling de conflitos e consenso</li>
-<li>✅ Observabilidade (dashboards de atividade)</li>
-<li>✅ Testes de integraçêo</li>
-</ul>
-<strong>Exemplo:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li><strong>Sistema de Criaçêo de Curso:</strong></li>
-</ul>
-  - Agente Pesquisador (busca conteúdo)
-  - Agente Designer (estrutura)
-  - Agente Criador (gera materiais)
-  - Agente Revisor (valida qualidade)
-<strong>Stack Sugerido:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Framework: CrewAI ou AutoGen</li>
-<li>LLM: Mix (GPT-4 para coordenaçêo, GPT-3.5 para subtarefas)</li>
-<li>Orquestraçêo: Celery ou Temporal</li>
-<li>Frontend: Custom React + WebSockets</li>
-<li>Deploy: Kubernetes ou Railway</li>
-</ul>
-<strong>Avaliaçêo:</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Qualidade do output final (rubrica)</li>
-<li>Eficiência vs agente único</li>
-<li>Escalabilidade (10x tarefas em paralelo)</li>
-</ul>
----</p>
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📌</span>
-                    <span>📋 Estrutura do Projeto</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-4">### Fase 1: Proposta (Semana 1)
-<strong>Documento de Proposta (3-5 páginas):</strong>
-<strong>1. Problema e Motivaçêo</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Qual dor educacional você está resolvendo?</li>
-<li>Por que uma soluçêo técnica de IA é apropriada?</li>
-<li>Quantifique: quantas pessoas afetadas, quanto tempo economizado, etc</li>
-</ul>
-<strong>2. Soluçêo Técnica</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Arquitetura de alto nível (diagrama)</li>
-<li>Tecnologias escolhidas (justifique cada uma)</li>
-<li>Trade-offs considerados (por que X e nêo Y?)</li>
-</ul>
-<strong>3. Roadmap Técnico</strong>
+### Opção D: Multi-Agent System (Avançado)
+<strong>Descrição:</strong> Sistema com ≥3 agentes especializados trabalhando juntos
+<strong>Requisitos Técnicos:</strong><ul class="space-y-2 list-disc pl-6"><li>✅ 3-5 agentes com papéis distintos</li><li>✅ Orquestração e comunicação entre agentes</li><li>✅ Estado compartilhado (shared memory)</li><li>✅ Handling de conflitos e consenso</li><li>✅ Observabilidade (dashboards de atividade)</li><li>✅ Testes de integração</li></ul><strong>Exemplo:</strong><ul class="space-y-2 list-disc pl-6"><li><strong>Sistema de Criação de Curso:</strong></li></ul>
+- Agente Pesquisador (busca conteúdo)
+- Agente Designer (estrutura)
+- Agente Criador (gera materiais)
+- Agente Revisor (valida qualidade)
+<strong>Stack Sugerido:</strong><ul class="space-y-2 list-disc pl-6"><li>Framework: CrewAI ou AutoGen</li><li>LLM: Mix (GPT-4 para coordenação, GPT-3.5 para subtarefas)</li><li>Orquestração: Celery ou Temporal</li><li>Frontend: Custom React + WebSockets</li><li>Deploy: Kubernetes ou Railway</li></ul><strong>Avaliação:</strong><ul class="space-y-2 list-disc pl-6"><li>Qualidade do output final (rubrica)</li><li>Eficiência vs agente único</li><li>Escalabilidade (10x tarefas em paralelo)</li></ul>
+---</p></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">📌</span><span>📋 Estrutura do Projeto</span></h3><div class="prose dark:prose-invert max-w-none"><p class="mb-4">### Fase 1: Proposta (Semana 1)
+<strong>Documento de Proposta (3-5 páginas):</strong><strong>1. Problema e Motivação</strong><ul class="space-y-2 list-disc pl-6"><li>Qual dor educacional você está resolvendo?</li><li>Por que uma solução técnica de IA é apropriada?</li><li>Quantifique: quantas pessoas afetadas, quanto tempo economizado, etc</li></ul><strong>2. Solução Técnica</strong><ul class="space-y-2 list-disc pl-6"><li>Arquitetura de alto nível (diagrama)</li><li>Tecnologias escolhidas (justifique cada uma)</li><li>Trade-offs considerados (por que X e não Y?)</li></ul><strong>3. Roadmap Técnico</strong>
 ``<code class="bg-neutral-100 dark:bg-neutral-700 px-2 py-1 rounded">
 Semana 1: Setup + Data preparation
 Semana 2: Core RAG/Agent implementation
@@ -302,135 +116,62 @@ Semana 3: Frontend + Integration
 Semana 4: Testing + Optimization
 Semana 5: Deployment
 Semana 6: User testing + Iteration
-</code>`<code class="bg-neutral-100 dark:bg-neutral-700 px-2 py-1 rounded">
-<strong>4. Critérios de Sucesso</strong>
-<ul class="space-y-2 list-disc pl-6">
-<li>Métricas técnicas (latência, accuracy, F1)</li>
-<li>Métricas de uso (usuários, queries, satisfaçêo)</li>
-<li>Metas numéricas para cada métrica</li>
-</ul>
-<strong>Template:</strong>
-</code>``markdown
-# Proposta: [Nome do Projeto]</p>
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📌</span>
-                    <span>1. Problema</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-4">[Descrever em 200 palavras]</p>
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📌</span>
-                    <span>2. Soluçêo</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-4">[Descrever arquitetura em 300 palavras + diagrama]</p>
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📌</span>
-                    <span>3. Tecnologias</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <ul class="space-y-2 list-disc pl-6">
-<li>Vector DB: [Nome] - Justificativa: [...]</li>
-<li>LLM: [Nome] - Justificativa: [...]</li>
-<li>Frontend: [Nome] - Justificativa: [...]</li></ul>
-
-                </div>
-            </div>
-
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📌</span>
-                    <span>4. Cronograma</span>
-                </h3>
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-4">[Tabela ou Gantt chart]</p>
-                </div>
-            </div>
-            
-            <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl p-8 text-center border-2 border-dashed border-module-color">
-                <p class="text-lg font-semibold text-neutral-700 dark:text-neutral-300 mb-2">
-                    📚 Conteúdo Completo
-                </p>
-                <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-                    Faça download do material completo em Markdown para acessar todos os tópicos, exemplos, prompts e atividades detalhadas.
-                </p>
-                <a href="../pdfs/modulo-2b-4.md" download class="inline-block px-6 py-3 bg-module-color text-white rounded-lg font-semibold hover:opacity-90 transition-colors">
-                    📄 Baixar Material Completo (MD)
-                </a>
-            </div>
-        </section>
-
-        <!-- Recursos -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-6">📦 Recursos do Módulo</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>📹</span>
-                        <span>Videoaulas</span>
-                    </h3>
-                    <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                        Aulas detalhadas sobre cada tópico do módulo
-                    </p>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>💬</span>
-                        <span>Práticas</span>
-                    </h3>
-                    <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                        Atividades hands-on com projetos reais
-                    </p>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>✅</span>
-                        <span>Avaliaçêo</span>
-                    </h3>
-                    <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                        Quizzes e projetos para certificaçêo
-                    </p>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>📚</span>
-                        <span>Referências</span>
-                    </h3>
-                    <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                        Materiais complementares selecionados
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Navegaçêo -->
-        <section class="flex justify-between items-center pt-8 border-t border-neutral-200 dark:border-neutral-700">
-            <a href="../niveis/nivel-2b.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors">
-                ← Voltar ao Nível 2B
-            </a>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2025 SuperProfessores. Licença MIT.</p>
-        </div>
-    </footer>
-
-    <script src="../js/app.js"></script>
-</body>
-</html>
+</code>`<code class="bg-neutral-100 dark:bg-neutral-700 px-2 py-1 rounded"><strong>4. Critérios de Sucesso</strong><ul class="space-y-2 list-disc pl-6"><li>Métricas técnicas (latência, accuracy, F1)</li><li>Métricas de uso (usuários, queries, satisfação)</li><li>Metas numéricas para cada métrica</li></ul><strong>Template:</strong></code>``markdown
+# Proposta: [Nome do Projeto]</p></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">📌</span><span>1. Problema</span></h3><div class="prose dark:prose-invert max-w-none"><p class="mb-4">[Descrever em 200 palavras]</p></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">📌</span><span>2. Solução</span></h3><div class="prose dark:prose-invert max-w-none"><p class="mb-4">[Descrever arquitetura em 300 palavras + diagrama]</p></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">📌</span><span>3. Tecnologias</span></h3><div class="prose dark:prose-invert max-w-none"><ul class="space-y-2 list-disc pl-6"><li>Vector DB: [Nome] - Justificativa: [...]</li><li>LLM: [Nome] - Justificativa: [...]</li><li>Frontend: [Nome] - Justificativa: [...]</li></ul></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-module-color"><h3 class="text-2xl font-bold mb-4 flex items-center gap-3"><span class="text-3xl">📌</span><span>4. Cronograma</span></h3><div class="prose dark:prose-invert max-w-none"><p class="mb-4">[Tabela ou Gantt chart]</p></div></div><div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl p-8 text-center border-2 border-dashed border-module-color"><p class="text-lg font-semibold text-neutral-700 dark:text-neutral-300 mb-2">
+📚 Conteúdo Completo
+</p><p class="text-neutral-600 dark:text-neutral-400 mb-4">
+Faça download do material completo em Markdown para acessar todos os tópicos, exemplos, prompts e atividades detalhadas.
+</p><a href="../pdfs/modulo-2b-4.md" download class="inline-block px-6 py-3 bg-module-color text-white rounded-lg font-semibold hover:opacity-90 transition-colors">
+📄 Baixar Material Completo (MD)
+</a></div></section><!-- Recursos --><section class="mb-12"><h2 class="text-3xl font-bold mb-6">📦 Recursos do Módulo</h2><div class="grid md:grid-cols-2 gap-6"><div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"><h3 class="font-bold mb-3 flex items-center gap-2"><span>📹</span><span>Videoaulas</span></h3><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Aulas detalhadas sobre cada tópico do módulo
+</p></div><div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"><h3 class="font-bold mb-3 flex items-center gap-2"><span>💬</span><span>Práticas</span></h3><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Atividades hands-on com projetos reais
+</p></div><div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"><h3 class="font-bold mb-3 flex items-center gap-2"><span>✅</span><span>Avaliação</span></h3><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Quizzes e projetos para certificação
+</p></div><div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"><h3 class="font-bold mb-3 flex items-center gap-2"><span>📚</span><span>Referências</span></h3><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Materiais complementares selecionados
+</p></div></div></section><!-- Navegação --><section class="flex justify-between items-center pt-8 border-t border-neutral-200 dark:border-neutral-700"><a href="../niveis/nivel-2b.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors">
+← Voltar ao Nível 2B
+</a></section></main><!-- Footer --><footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12 mt-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><p>&copy; 2025 SuperProfessores. Licença MIT.</p></div></footer><script src="../js/app.js"></script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

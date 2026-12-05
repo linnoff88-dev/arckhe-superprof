@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 1.1: A Revoluçêo da IA na Educaçêo | SuperProfessores</title>
-    <meta name="description" content="Entenda o contexto, a história e o impacto transformador da IA no cenário educacional">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.1: A Revolução da IA na Educação | SuperProfessores</title> <meta name="description" content="Entenda o contexto, a história e o impacto transformador da IA no cenário educacional"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -27,360 +44,45 @@
                     },
                 }
             }
-        }
-    </script>
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-        }
-        .preload * {
-            transition: none !important;
-        }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center">
-                    <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-primary to-trilha-a bg-clip-text text-transparent">
-                        🎓 SuperProfessores
-                    </a>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Início</a>
-                    <a href="../niveis/nivel-1.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Nível 1</a>
-                    <a href="https://github.com/linnoff88-dev/arckhe-superprof" target="_blank" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">GitHub</a>
-                    <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600">
-                        <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                        </svg>
-                        <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Breadcrumb -->
-    <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <nav class="flex text-sm" aria-label="Breadcrumb">
-                <a href="../index.html" class="text-primary hover:text-blue-700">Início</a>
-                <span class="mx-2 text-neutral-400">/</span>
-                <a href="../niveis/nivel-1.html" class="text-primary hover:text-blue-700">Nível 1</a>
-                <span class="mx-2 text-neutral-400">/</span>
-                <span class="text-neutral-600 dark:text-neutral-400">Módulo 1.1</span>
-            </nav>
-        </div>
-    </div>
-
-    <!-- Hero -->
-    <section class="bg-gradient-to-r from-fundamentos to-blue-600 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-            <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-4">8 horas</span>
-            <h1 class="text-4xl lg:text-5xl font-bold mb-4">Módulo 1.1: A Revoluçêo da IA na Educaçêo</h1>
-            <p class="text-xl text-blue-100 max-w-3xl">
-                Entenda o contexto, a história e o impacto transformador da IA no cenário educacional global e brasileiro
-            </p>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        <!-- Visêo Geral -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-6">📖 Visêo Geral</h2>
-            <div class="prose prose-lg dark:prose-invert max-w-none">
-                <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-                    Este módulo introduz o contexto revolucionário da IA na educaçêo, explorando como a tecnologia está transformando processos de ensino e aprendizagem globalmente. Você compreenderá as mudanças exponenciais que estêo acontecendo AGORA (2023-2025), aprenderá a história da IA desde 1950, entenderá frameworks internacionais de implementaçêo ética e dominará princípios de privacidade e LGPD.
-                </p>
-                <p class="text-lg text-neutral-700 dark:text-neutral-300">
-                    <strong>Ao final deste módulo, você será capaz de:</strong>
-                </p>
-                <ul class="list-disc pl-6 space-y-2 text-neutral-700 dark:text-neutral-300">
-                    <li>Explicar a velocidade da evoluçêo da IA com dados concretos (crescimento de mercado, adoçêo, lançamentos)</li>
-                    <li>Contextualizar a história da IA e identificar padrões de evoluçêo tecnológica</li>
-                    <li>Aplicar o framework UNESCO de IA na Educaçêo em decisões institucionais</li>
-                    <li>Implementar práticas éticas de uso de IA com conformidade LGPD</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- Conteúdo Detalhado -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-8">📚 Conteúdo Detalhado</h2>
-
-            <!-- Tópico 1 -->
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-fundamentos">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">🌊</span>
-                    <span>O Tsunami da IA - Crescimento Exponencial</span>
-                </h3>
-
-                <div class="prose dark:prose-invert max-w-none">
-                    <h4 class="text-xl font-semibold mb-3 text-fundamentos">O que você aprenderá:</h4>
-                    <p class="mb-4">
-                        A explosêo exponencial da IA entre 2023-2025 nêo tem precedentes históricos. Enquanto a internet levou 10 anos para atingir 1 bilhêo de usuários, o ChatGPT alcançou 100 milhões em apenas 2 meses. Este crescimento acelerado está transformando a educaçêo em velocidade sem paralelo.
-                    </p>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Dados-chave (Novembro 2025):</h4>
-                    <ul class="space-y-3 mb-6">
-                        <li><strong>Mercado global:</strong> USD 5.47bi (2024) → USD 7.57bi (2025) = <span class="text-success font-bold">+38.4% em 1 ano</span></li>
-                        <li><strong>Adoçêo estudantil:</strong> 66% (2024) → <span class="text-success font-bold">92% (2025)</span> = +26 pontos percentuais</li>
-                        <li><strong>Projeçêo 2034:</strong> USD 208.2 bilhões (CAGR de 41.4%)</li>
-                        <li><strong>Brasil:</strong> 74.8% dos professores apoiam uso de IA em sala (2025)</li>
-                    </ul>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Marcos Recentes (4 meses):</h4>
-                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg mb-6">
-                        <ul class="space-y-3">
-                            <li><strong>Julho/2025:</strong> ChatGPT Study Mode - OpenAI foca em estudantes com tutoria adaptativa</li>
-                            <li><strong>Agosto/2025:</strong> Claude Learning Mode - Anthropic lança método socrático revolucionário</li>
-                            <li><strong>Agosto/2025:</strong> Gemini Guided Learning - Google entra forte na educaçêo</li>
-                            <li><strong>Novembro/2025:</strong> Microsoft Study & Learn - Agente de IA gratuito para estudos</li>
-                            <li><strong>Novembro/2025:</strong> Google NotebookLM - IA cria podcasts e vídeos de materiais didáticos</li>
-                        </ul>
-                    </div>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">O Desafio da Obsolescência:</h4>
-                    <div class="bg-warning/10 border-l-4 border-warning p-6 rounded-lg mb-4">
-                        <p class="mb-3"><strong>Tempo médio de obsolescência:</strong> 4-6 meses</p>
-                        <p>O que você aprende sobre ferramentas de IA hoje pode estar desatualizado em menos de 6 meses. Por isso, este curso foca em <strong class="text-fundamentos">princípios atemporais</strong>, nêo tutoriais de ferramentas.</p>
-                    </div>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Atividade Prática:</h4>
-                    <div class="bg-neutral-100 dark:bg-neutral-700 p-6 rounded-lg">
-                        <p class="mb-3"><strong>Exercício: Linha do Tempo Pessoal</strong></p>
-                        <p>Crie sua própria linha do tempo de contato com IA:</p>
-                        <ol class="list-decimal pl-6 mt-3 space-y-2">
-                            <li>Quando você ouviu falar de ChatGPT pela primeira vez?</li>
-                            <li>Qual foi a primeira ferramenta de IA que você testou?</li>
-                            <li>Quantas ferramentas novas você descobriu nos últimos 3 meses?</li>
-                            <li>Alguma ferramenta que você usava ficou obsoleta ou foi superada?</li>
-                        </ol>
-                        <p class="mt-4 text-sm italic">Esta reflexêo ajuda a internalizar a velocidade da mudança.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tópico 2 -->
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-fundamentos">
-                <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                    <span class="text-3xl">📜</span>
-                    <span>História da IA: De 1950 a 2025</span>
-                </h3>
-
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="mb-6">
-                        Compreender a história da IA é essencial para contextualizar o momento atual e entender que nêo estamos em uma "bolha" temporária, mas em uma transformaçêo permanente.
-                    </p>
-
-                    <h4 class="text-xl font-semibold mb-3 text-fundamentos">Linha do Tempo Essencial:</h4>
-
-                    <div class="space-y-4 mb-6">
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1950</div>
-                            <div>
-                                <strong>Teste de Turing</strong> - Alan Turing propõe teste para avaliar inteligência de máquinas
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1956</div>
-                            <div>
-                                <strong>Conferência de Dartmouth</strong> - Termo "Inteligência Artificial" é criado. Nasce a IA como campo acadêmico.
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1974-1980</div>
-                            <div>
-                                <strong>Primeiro "Inverno da IA"</strong> - Promessas nêo cumpridas levam a cortes de financiamento
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1997</div>
-                            <div>
-                                <strong>Deep Blue vence Kasparov</strong> - IA da IBM derrota campeêo mundial de xadrez
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2011</div>
-                            <div>
-                                <strong>Watson vence Jeopardy!</strong> - IA processa linguagem natural em competiçêo ao vivo
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2012</div>
-                            <div>
-                                <strong>Revoluçêo do Deep Learning</strong> - AlexNet vence ImageNet, iniciando era das redes neurais profundas
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2016</div>
-                            <div>
-                                <strong>AlphaGo vence Lee Sedol</strong> - IA domina jogo mais complexo que xadrez
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2017</div>
-                            <div>
-                                <strong>Transformers</strong> - Google publica paper "Attention is All You Need", base dos LLMs atuais
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2022</div>
-                            <div>
-                                <strong>ChatGPT lançado</strong> - Primeiro LLM acessível ao público geral, marca início da era atual
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2023-2025</div>
-                            <div>
-                                <strong>Explosêo de LLMs</strong> - GPT-4, Claude, Gemini, modelos especializados em educaçêo
-                            </div>
-                        </div>
-                    </div>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-8 text-fundamentos">Por Que Estamos em Momento Único:</h4>
-                    <div class="bg-success/10 border-l-4 border-success p-6 rounded-lg">
-                        <ol class="list-decimal pl-6 space-y-3">
-                            <li><strong>Acessibilidade:</strong> Pela primeira vez, IA avançada é gratuita e acessível a qualquer pessoa com internet</li>
-                            <li><strong>Multimodalidade:</strong> IAs processam texto, imagem, áudio e vídeo simultaneamente</li>
-                            <li><strong>Personalizaçêo:</strong> Tecnologia permite adaptaçêo em escala (cada aluno pode ter experiência única)</li>
-                            <li><strong>Velocidade de Evoluçêo:</strong> Lançamentos mensais vs décadas entre avanços no passado</li>
-                        </ol>
-                    </div>
-
-                    <h4 class="text-xl font-semibold mb-3 mt-8 text-fundamentos">Vídeo Recomendado:</h4>
-                    <div class="bg-neutral-100 dark:bg-neutral-700 p-6 rounded-lg">
-                        <p class="mb-2"><strong>📺 "A Brief History of AI" - Stanford University (15 min)</strong></p>
-                        <p class="text-sm">Documentário que contextualiza toda a evoluçêo da IA de forma visual e acessível. Disponível no YouTube com legendas em português.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Continua com mais tópicos... -->
-            <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl p-8 text-center border-2 border-dashed border-fundamentos">
-                <p class="text-lg font-semibold text-neutral-700 dark:text-neutral-300 mb-2">
-                    📚 Conteúdo Adicional
-                </p>
-                <p class="text-neutral-600 dark:text-neutral-400">
-                    Os demais tópicos (Framework UNESCO, Ética e LGPD) seguem a mesma estrutura detalhada com exemplos práticos, atividades e recursos multimídia.
-                </p>
-            </div>
-        </section>
-
-        <!-- Recursos -->
-        <section class="mb-12">
-            <h2 class="text-3xl font-bold mb-6">📦 Recursos do Módulo</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>📹</span>
-                        <span>Videoaulas (2h)</span>
-                    </h3>
-                    <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• Introduçêo ao módulo (10 min)</li>
-                        <li>• Tsunami da IA - Dados 2025 (30 min)</li>
-                        <li>• História da IA animada (25 min)</li>
-                        <li>• Framework UNESCO explicado (35 min)</li>
-                        <li>• LGPD para educadores (20 min)</li>
-                    </ul>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>📄</span>
-                        <span>Leituras (3h)</span>
-                    </h3>
-                    <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• Artigo: "The AI Revolution in Education" (30 min)</li>
-                        <li>• Framework UNESCO completo (45 min)</li>
-                        <li>• Guia LGPD para escolas (30 min)</li>
-                        <li>• Cases brasileiros de sucesso (45 min)</li>
-                        <li>• Relatório de mercado 2025 (30 min)</li>
-                    </ul>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>💬</span>
-                        <span>Discussões (2h)</span>
-                    </h3>
-                    <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• Fórum: "Minha primeira experiência com IA"</li>
-                        <li>• Debate: "IA substitui ou potencializa professores?"</li>
-                        <li>• Live Q&A com especialista (60 min)</li>
-                    </ul>
-                </div>
-                <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg">
-                    <h3 class="font-bold mb-3 flex items-center gap-2">
-                        <span>✅</span>
-                        <span>Avaliaçêo (1h)</span>
-                    </h3>
-                    <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400">
-                        <li>• Quiz de conhecimentos (20 questões)</li>
-                        <li>• Análise de caso prático</li>
-                        <li>• Reflexêo escrita: "O que mudou"</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Navegaçêo -->
-        <section class="flex justify-between items-center pt-8 border-t border-neutral-200 dark:border-neutral-700">
-            <a href="../niveis/nivel-1.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors">
-                ← Voltar ao Nível 1
-            </a>
-            <a href="modulo-1-2.html" class="px-6 py-3 bg-fundamentos text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-                Próximo Módulo: 1.2 →
-            </a>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2025 SuperProfessores. Licença MIT.</p>
-        </div>
-    </footer>
-
-    <script src="../js/app.js"></script>
-</body>
-</html>
+        } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-primary to-trilha-a bg-clip-text text-transparent"> 🎓 SuperProfessores </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Início</a> <a href="../niveis/nivel-1.html" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">Nível 1</a> <a href="https://github.com/linnoff88-dev/arckhe-superprof" target="_blank" class="text-neutral-700 dark:text-neutral-300 hover:text-primary font-medium">GitHub</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-primary hover:text-blue-700">Início</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-1.html" class="text-primary hover:text-blue-700">Nível 1</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Módulo 1.1</span> </nav> </div> </div> <section class="bg-gradient-to-r from-fundamentos to-blue-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold mb-4">8 horas</span> <h1 class="text-4xl lg:text-5xl font-bold mb-4">Módulo 1.1: A Revolução da IA na Educação</h1> <p class="text-xl text-blue-100 max-w-3xl"> Entenda o contexto, a história e o impacto transformador da IA no cenário educacional global e brasileiro </p> </div> </section> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12"> <h2 class="text-3xl font-bold mb-6">📖 Visão Geral</h2> <div class="prose prose-lg dark:prose-invert max-w-none"> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4"> Este módulo introduz o contexto revolucionário da IA na educação, explorando como a tecnologia está transformando processos de ensino e aprendizagem globalmente. Você compreenderá as mudanças exponenciais que estão acontecendo AGORA (2023-2025), aprenderá a história da IA desde 1950, entenderá frameworks internacionais de implementação ética e dominará princípios de privacidade e LGPD. </p> <p class="text-lg text-neutral-700 dark:text-neutral-300"> <strong>Ao final deste módulo, você será capaz de:</strong> </p> <ul class="list-disc pl-6 space-y-2 text-neutral-700 dark:text-neutral-300"> <li>Explicar a velocidade da evolução da IA com dados concretos (crescimento de mercado, adoção, lançamentos)</li> <li>Contextualizar a história da IA e identificar padrões de evolução tecnológica</li> <li>Aplicar o framework UNESCO de IA na Educação em decisões institucionais</li> <li>Implementar práticas éticas de uso de IA com conformidade LGPD</li> </ul> </div> </section> <section class="mb-12"> <h2 class="text-3xl font-bold mb-8">📚 Conteúdo Detalhado</h2> <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-fundamentos"> <h3 class="text-2xl font-bold mb-4 flex items-center gap-3"> <span class="text-3xl">🌊</span> <span>O Tsunami da IA - Crescimento Exponencial</span> </h3> <div class="prose dark:prose-invert max-w-none"> <h4 class="text-xl font-semibold mb-3 text-fundamentos">O que você aprenderá:</h4> <p class="mb-4"> A explosão exponencial da IA entre 2023-2025 não tem precedentes históricos. Enquanto a internet levou 10 anos para atingir 1 bilhão de usuários, o ChatGPT alcançou 100 milhões em apenas 2 meses. Este crescimento acelerado está transformando a educação em velocidade sem paralelo. </p> <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Dados-chave (Novembro 2025):</h4> <ul class="space-y-3 mb-6"> <li><strong>Mercado global:</strong> USD 5.47bi (2024) → USD 7.57bi (2025) = <span class="text-success font-bold">+38.4% em 1 ano</span></li> <li><strong>Adoção estudantil:</strong> 66% (2024) → <span class="text-success font-bold">92% (2025)</span> = +26 pontos percentuais</li> <li><strong>Projeção 2034:</strong> USD 208.2 bilhões (CAGR de 41.4%)</li> <li><strong>Brasil:</strong> 74.8% dos professores apoiam uso de IA em sala (2025)</li> </ul> <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Marcos Recentes (4 meses):</h4> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg mb-6"> <ul class="space-y-3"> <li><strong>Julho/2025:</strong> ChatGPT Study Mode - OpenAI foca em estudantes com tutoria adaptativa</li> <li><strong>Agosto/2025:</strong> Claude Learning Mode - Anthropic lança método socrático revolucionário</li> <li><strong>Agosto/2025:</strong> Gemini Guided Learning - Google entra forte na educação</li> <li><strong>Novembro/2025:</strong> Microsoft Study & Learn - Agente de IA gratuito para estudos</li> <li><strong>Novembro/2025:</strong> Google NotebookLM - IA cria podcasts e vídeos de materiais didáticos</li> </ul> </div> <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">O Desafio da Obsolescência:</h4> <div class="bg-warning/10 border-l-4 border-warning p-6 rounded-lg mb-4"> <p class="mb-3"><strong>Tempo médio de obsolescência:</strong> 4-6 meses</p> <p>O que você aprende sobre ferramentas de IA hoje pode estar desatualizado em menos de 6 meses. Por isso, este curso foca em <strong class="text-fundamentos">princípios atemporais</strong>, não tutoriais de ferramentas.</p> </div> <h4 class="text-xl font-semibold mb-3 mt-6 text-fundamentos">Atividade Prática:</h4> <div class="bg-neutral-100 dark:bg-neutral-700 p-6 rounded-lg"> <p class="mb-3"><strong>Exercício: Linha do Tempo Pessoal</strong></p> <p>Crie sua própria linha do tempo de contato com IA:</p> <ol class="list-decimal pl-6 mt-3 space-y-2"> <li>Quando você ouviu falar de ChatGPT pela primeira vez?</li> <li>Qual foi a primeira ferramenta de IA que você testou?</li> <li>Quantas ferramentas novas você descobriu nos últimos 3 meses?</li> <li>Alguma ferramenta que você usava ficou obsoleta ou foi superada?</li> </ol> <p class="mt-4 text-sm italic">Esta reflexão ajuda a internalizar a velocidade da mudança.</p> </div> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl p-8 mb-6 shadow-lg border-l-4 border-fundamentos"> <h3 class="text-2xl font-bold mb-4 flex items-center gap-3"> <span class="text-3xl">📜</span> <span>História da IA: De 1950 a 2025</span> </h3> <div class="prose dark:prose-invert max-w-none"> <p class="mb-6"> Compreender a história da IA é essencial para contextualizar o momento atual e entender que não estamos em uma "bolha" temporária, mas em uma transformação permanente. </p> <h4 class="text-xl font-semibold mb-3 text-fundamentos">Linha do Tempo Essencial:</h4> <div class="space-y-4 mb-6"> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1950</div> <div> <strong>Teste de Turing</strong> - Alan Turing propõe teste para avaliar inteligência de máquinas </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1956</div> <div> <strong>Conferência de Dartmouth</strong> - Termo "Inteligência Artificial" é criado. Nasce a IA como campo acadêmico. </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1974-1980</div> <div> <strong>Primeiro "Inverno da IA"</strong> - Promessas não cumpridas levam a cortes de financiamento </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">1997</div> <div> <strong>Deep Blue vence Kasparov</strong> - IA da IBM derrota campeão mundial de xadrez </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2011</div> <div> <strong>Watson vence Jeopardy!</strong> - IA processa linguagem natural em competição ao vivo </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2012</div> <div> <strong>Revolução do Deep Learning</strong> - AlexNet vence ImageNet, iniciando era das redes neurais profundas </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2016</div> <div> <strong>AlphaGo vence Lee Sedol</strong> - IA domina jogo mais complexo que xadrez </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2017</div> <div> <strong>Transformers</strong> - Google publica paper "Attention is All You Need", base dos LLMs atuais </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2022</div> <div> <strong>ChatGPT lançado</strong> - Primeiro LLM acessível ao público geral, marca início da era atual </div> </div> <div class="flex gap-4"> <div class="w-24 flex-shrink-0 font-bold text-fundamentos">2023-2025</div> <div> <strong>Explosão de LLMs</strong> - GPT-4, Claude, Gemini, modelos especializados em educação </div> </div> </div> <h4 class="text-xl font-semibold mb-3 mt-8 text-fundamentos">Por Que Estamos em Momento Único:</h4> <div class="bg-success/10 border-l-4 border-success p-6 rounded-lg"> <ol class="list-decimal pl-6 space-y-3"> <li><strong>Acessibilidade:</strong> Pela primeira vez, IA avançada é gratuita e acessível a qualquer pessoa com internet</li> <li><strong>Multimodalidade:</strong> IAs processam texto, imagem, áudio e vídeo simultaneamente</li> <li><strong>Personalização:</strong> Tecnologia permite adaptação em escala (cada aluno pode ter experiência única)</li> <li><strong>Velocidade de Evolução:</strong> Lançamentos mensais vs décadas entre avanços no passado</li> </ol> </div> <h4 class="text-xl font-semibold mb-3 mt-8 text-fundamentos">Vídeo Recomendado:</h4> <div class="bg-neutral-100 dark:bg-neutral-700 p-6 rounded-lg"> <p class="mb-2"><strong>📺 "A Brief History of AI" - Stanford University (15 min)</strong></p> <p class="text-sm">Documentário que contextualiza toda a evolução da IA de forma visual e acessível. Disponível no YouTube com legendas em português.</p> </div> </div> </div> <div class="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl p-8 text-center border-2 border-dashed border-fundamentos"> <p class="text-lg font-semibold text-neutral-700 dark:text-neutral-300 mb-2"> 📚 Conteúdo Adicional </p> <p class="text-neutral-600 dark:text-neutral-400"> Os demais tópicos (Framework UNESCO, Ética e LGPD) seguem a mesma estrutura detalhada com exemplos práticos, atividades e recursos multimídia. </p> </div> </section> <section class="mb-12"> <h2 class="text-3xl font-bold mb-6">📦 Recursos do Módulo</h2> <div class="grid md:grid-cols-2 gap-6"> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"> <h3 class="font-bold mb-3 flex items-center gap-2"> <span>📹</span> <span>Videoaulas (2h)</span> </h3> <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400"> <li>• Introdução ao módulo (10 min)</li> <li>• Tsunami da IA - Dados 2025 (30 min)</li> <li>• História da IA animada (25 min)</li> <li>• Framework UNESCO explicado (35 min)</li> <li>• LGPD para educadores (20 min)</li> </ul> </div> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"> <h3 class="font-bold mb-3 flex items-center gap-2"> <span>📄</span> <span>Leituras (3h)</span> </h3> <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400"> <li>• Artigo: "The AI Revolution in Education" (30 min)</li> <li>• Framework UNESCO completo (45 min)</li> <li>• Guia LGPD para escolas (30 min)</li> <li>• Cases brasileiros de sucesso (45 min)</li> <li>• Relatório de mercado 2025 (30 min)</li> </ul> </div> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"> <h3 class="font-bold mb-3 flex items-center gap-2"> <span>💬</span> <span>Discussões (2h)</span> </h3> <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400"> <li>• Fórum: "Minha primeira experiência com IA"</li> <li>• Debate: "IA substitui ou potencializa professores?"</li> <li>• Live Q&A com especialista (60 min)</li> </ul> </div> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-lg"> <h3 class="font-bold mb-3 flex items-center gap-2"> <span>✅</span> <span>Avaliação (1h)</span> </h3> <ul class="text-sm space-y-2 text-neutral-600 dark:text-neutral-400"> <li>• Quiz de conhecimentos (20 questões)</li> <li>• Análise de caso prático</li> <li>• Reflexão escrita: "O que mudou"</li> </ul> </div> </div> </section> <section class="flex justify-between items-center pt-8 border-t border-neutral-200 dark:border-neutral-700"> <a href="../niveis/nivel-1.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors"> ← Voltar ao Nível 1 </a> <a href="modulo-1-2.html" class="px-6 py-3 bg-fundamentos text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"> Próximo Módulo: 1.2 → </a> </section> </main> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12 mt-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"> <p>&copy; 2025 SuperProfessores. Licença MIT.</p> </div> </footer> <script src="../js/app.js"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
