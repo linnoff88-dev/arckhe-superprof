@@ -72,17 +72,17 @@ A proposta original que serviu de base para o Modelo Híbrido:
 - [Trilha B: Educador de IA](https://linnoff88-dev.github.io/arckhe-superprof/#-trilha-b-educador-de-ia---ensinando-ia-para-alunos-120h)
 
 ### Por Nível
-- [Nível 1: Fundamentos (60h)](https://linnoff88-dev.github.io/arckhe-superprof/#-nível-1-fundamentos-60h---obrigatório-para-ambas)
-- [Nível 2A: Avançado (60h)](https://linnoff88-dev.github.io/arckhe-superprof/#nível-2a-avançado---construindo-a-superescola-60h)
-- [Nível 2B: Ensino de IA (60h)](https://linnoff88-dev.github.io/arckhe-superprof/#nível-2b-ensino-de-ia---pedagogia-para-o-futuro-60h)
-- [Nível 3A: Liderança (60h)](https://linnoff88-dev.github.io/arckhe-superprof/#nível-3a-liderança---transformaçêo-digital-institucional-60h)
+- [Nível 1: Fundamentos (60h)](https://linnoff88-dev.github.io/)
+- [Nível 2A: Avançado (60h)](https://linnoff88-dev.github.io/)
+- [Nível 2B: Ensino de IA (60h)](https://linnoff88-dev.github.io/)
+- [Nível 3A: Liderança (60h)](https://linnoff88-dev.github.io/)
 
 ### Por Tema
-- [Mudança Rápida das Ferramentas](https://linnoff88-dev.github.io/arckhe-superprof/#-contexto-crítico-a-velocidade-da-evoluçêo-das-ferramentas-de-ia)
-- [Ferramentas de IA (Nov 2025)](https://linnoff88-dev.github.io/arckhe-superprof/#módulo-12-ecossistema-de-ferramentas-de-ia-em-2025-12h)
-- [Certificações](https://linnoff88-dev.github.io/arckhe-superprof/#-certificações-do-programa)
+- [Mudança Rápida das Ferramentas](https://linnoff88-dev.github.io/)
+- [Ferramentas de IA (Nov 2025)](https://linnoff88-dev.github.io/)
+- [Certificações](https://linnoff88-dev.github.io/)
 - [ROI e Investimento](https://linnoff88-dev.github.io/arckhe-superprof/#-investimento-e-roi)
-- [Roadmap de Lançamento](https://linnoff88-dev.github.io/arckhe-superprof/#-roadmap-de-lançamento)
+- [Roadmap de Lançamento](https://linnoff88-dev.github.io/)
 
 ---
 
@@ -96,7 +96,7 @@ A proposta original que serviu de base para o Modelo Híbrido:
 ### Para Gestores
 1. Veja o [Sumário Executivo](https://linnoff88-dev.github.io/arckhe-superprof/)
 2. Confira [ROI e Investimento](https://linnoff88-dev.github.io/arckhe-superprof/#-investimento-e-roi)
-3. Explore [Nível 3A - Liderança](https://linnoff88-dev.github.io/arckhe-superprof/#nível-3a-liderança---transformaçêo-digital-institucional-60h)
+3. Explore [Nível 3A - Liderança](https://linnoff88-dev.github.io/)
 
 ### Para Desenvolvedores
 1. Veja o [README.md](../)
